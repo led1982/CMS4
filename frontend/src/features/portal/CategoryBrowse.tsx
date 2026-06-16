@@ -21,14 +21,14 @@ function CategoryBranch({ category }: { category: Category }) {
 export function CategoryBrowse() {
   const { data, error, loading } = useApi(getCategories, []);
 
-  if (loading) return <LoadingPanel label="Loading categories" />;
+  if (loading) return <LoadingPanel label="폴더를 불러오는 중" />;
   if (error) return <ErrorState error={error} />;
-  if (!data || data.length === 0) return <EmptyState title="No categories are available" />;
+  if (!data || data.length === 0) return <EmptyState title="사용 가능한 폴더가 없습니다" />;
 
   return (
     <div className="page-layout">
       <section>
-        <h1>Categories</h1>
+        <h1>폴더 탐색</h1>
         <ul className="tree-list">
           {data.map((category) => (
             <CategoryBranch key={category.id} category={category} />

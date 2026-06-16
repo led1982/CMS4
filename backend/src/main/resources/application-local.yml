@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cms
+    username: cms
+    password: cms
+  flyway:
+    enabled: true
+    locations: filesystem:../infra/db/migrations
+
+cms:
+  cors:
+    allowed-origins: http://localhost:5173

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 const DEFAULT_PERSONA = import.meta.env.VITE_DEFAULT_PERSONA ?? "employee";
 
-export type RoleCode = "EMPLOYEE" | "AUTHOR" | "REVIEWER" | "EDITOR" | "ADMINISTRATOR";
+export type RoleCode = "EMPLOYEE" | "AUTHOR" | "REVIEWER" | "EDITOR" | "OPERATOR" | "ADMINISTRATOR";
 export type ContentType = "KNOWLEDGE_ARTICLE" | "DOCUMENT_RECORD" | "NOTICE";
 export type ContentStatus = "DRAFT" | "IN_REVIEW" | "REJECTED" | "SCHEDULED" | "PUBLISHED" | "EXPIRED" | "ARCHIVED" | "DELETED";
 export type Priority = "NORMAL" | "PINNED" | "URGENT";
@@ -217,6 +217,101 @@ export interface AcknowledgementReport {
   items: Array<{ user: UserRef; department?: string; status: "PENDING" | "COMPLETED"; acknowledgedAt?: string }>;
 }
 
+export interface HealthComponent {
+  name: string;
+  status: "UP" | "DEGRADED" | "DOWN";
+  message: string;
+}
+
+export interface HealthCheckResponse {
+  status: "UP" | "DEGRADED" | "DOWN";
+  components: HealthComponent[];
+  checkedAt: string;
+}
+
+export interface BackupJob {
+  id: string;
+  jobType: string;
+  scope: string;
+  status: string;
+  backupPoint: string;
+  storageLocation: string;
+  consistencyResult: string;
+  requestedBy: string;
+  startedAt: string;
+  finishedAt?: string;
+  issues: Array<{ id: string; issueType: string; targetRef: string; severity: string; message: string }>;
+}
+
+export interface MigrationBatch {
+  id: string;
+  sourceName: string;
+  sourceFormat: string;
+  status: string;
+  totalCount: number;
+  successCount: number;
+  failureCount: number;
+  duplicateCount: number;
+  validationSummary: string;
+  startedAt: string;
+  finishedAt?: string;
+  requestedBy: string;
+  items: Array<{ id: string; sourceIdentifier: string; targetType: string; targetId?: string; status: string; errorMessage?: string }>;
+}
+
+export interface VulnerabilityFinding {
+  id: string;
+  softwareAssetId: string;
+  externalId: string;
+  severity: string;
+  impactScope: string;
+  actionPlan: string;
+  status: string;
+  dueDate?: string;
+  resolvedAt?: string;
+}
+
+export interface SoftwareAsset {
+  id: string;
+  name: string;
+  version: string;
+  assetType: string;
+  licenseName: string;
+  usageScope: string;
+  reviewStatus: string;
+  supportStatus: string;
+  updatedAt: string;
+  vulnerabilities: VulnerabilityFinding[];
+}
+
+export interface DeploymentRecord {
+  id: string;
+  environment: string;
+  sourceCommit: string;
+  buildNumber: string;
+  artifactVersion: string;
+  testResult: string;
+  approvalStatus: string;
+  deployedBy: string;
+  deployedAt: string;
+  rollbackAvailable: boolean;
+  blockedByGovernance: boolean;
+}
+
+export interface ProjectRegistryItem {
+  id: string;
+  registryType: string;
+  title: string;
+  owner: string;
+  status: string;
+  startDate?: string;
+  endDate?: string;
+  progressPercent?: number;
+  impactAnalysis?: string;
+  reason?: string;
+  updatedAt: string;
+}
+
 export function getPersona() {
   return localStorage.getItem("cms.persona") ?? DEFAULT_PERSONA;
 }
@@ -292,5 +387,18 @@ export function formatDate(value?: string) {
   if (!value) {
     return "-";
   }
-  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+  return new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+}
+
+export function formatContentType(value: ContentType) {
+  if (value === "NOTICE") return "공지";
+  if (value === "KNOWLEDGE_ARTICLE") return "지식 문서";
+  return "문서 기록";
+}
+
+export function formatAcknowledgementStatus(value: AcknowledgementStatus | "PENDING" | "COMPLETED") {
+  if (value === "COMPLETED") return "완료";
+  if (value === "PENDING") return "대기";
+  if (value === "NOT_REQUIRED") return "불필요";
+  return "대기";
 }

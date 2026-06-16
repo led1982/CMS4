@@ -15,15 +15,15 @@ export function AcknowledgementDashboard() {
 
   const report = useApi(() => (contentId ? getAcknowledgementReport(contentId) : Promise.resolve(null)), [contentId]);
 
-  if (notices.loading) return <LoadingPanel label="Loading acknowledgement dashboard" />;
+  if (notices.loading) return <LoadingPanel label="확인 현황을 불러오는 중" />;
   if (notices.error) return <ErrorState error={notices.error} />;
-  if (!notices.data || notices.data.items.length === 0) return <EmptyState title="No acknowledgement-required notices" />;
+  if (!notices.data || notices.data.items.length === 0) return <EmptyState title="확인이 필요한 공지가 없습니다" />;
 
   return (
     <section>
-      <h1>Acknowledgement Dashboard</h1>
+      <h1>확인 현황 Dashboard</h1>
       <label>
-        Notice
+        공지
         <select value={contentId} onChange={(event) => setContentId(event.target.value)}>
           {notices.data.items.map((item) => (
             <option key={item.id} value={item.id}>
@@ -32,26 +32,26 @@ export function AcknowledgementDashboard() {
           ))}
         </select>
       </label>
-      {report.loading && <LoadingPanel label="Loading report" />}
+      {report.loading && <LoadingPanel label="보고서를 불러오는 중" />}
       {report.error && <ErrorState error={report.error} />}
       {report.data && (
         <>
           <div className="metric-grid">
             <div>
               <strong>{report.data.targetedCount}</strong>
-              <span>Targeted</span>
+              <span>대상</span>
             </div>
             <div>
               <strong>{report.data.acknowledgedCount}</strong>
-              <span>Completed</span>
+              <span>완료</span>
             </div>
             <div>
               <strong>{report.data.pendingCount}</strong>
-              <span>Pending</span>
+              <span>대기</span>
             </div>
             <div>
               <strong>{Math.round(report.data.completionRate * 100)}%</strong>
-              <span>Complete</span>
+              <span>완료율</span>
             </div>
           </div>
           <div className="table-list">

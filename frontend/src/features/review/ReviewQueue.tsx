@@ -13,23 +13,23 @@ export function ReviewQueue() {
 
   async function decide(decision: "APPROVE" | "REJECT" | "REQUEST_CHANGES") {
     if (!detail.data) return;
-    const updated = await reviewContent(detail.data.id, detail.data.versionToken, decision, decision === "APPROVE" ? "Approved" : "Needs revision");
+    const updated = await reviewContent(detail.data.id, detail.data.versionToken, decision, decision === "APPROVE" ? "승인" : "수정 필요");
     setDecisionMessage(`${updated.title}: ${updated.workflow?.latestDecision}`);
   }
 
   async function publish() {
     if (!detail.data) return;
     const updated = await publishContent(detail.data.id, detail.data.versionToken);
-    setDecisionMessage(`${updated.title}: published`);
+    setDecisionMessage(`${updated.title}: 발행 완료`);
   }
 
   return (
     <div className="page-layout with-sidebar">
       <aside className="side-panel">
-        <h1>Review Queue</h1>
-        {queue.loading && <LoadingPanel label="Loading queue" />}
+        <h1>검수 대기</h1>
+        {queue.loading && <LoadingPanel label="검수 대기를 불러오는 중" />}
         {queue.error && <ErrorState error={queue.error} />}
-        {queue.data?.length === 0 && <EmptyState title="No review items" />}
+        {queue.data?.length === 0 && <EmptyState title="검수할 항목이 없습니다" />}
         {queue.data?.map((item) => (
           <button className="queue-item" key={item.id} onClick={() => setSelected(item)}>
             <span>{item.title}</span>
@@ -39,28 +39,28 @@ export function ReviewQueue() {
       </aside>
       <section>
         {decisionMessage && <p className="inline-success">{decisionMessage}</p>}
-        {detail.loading && selected && <LoadingPanel label="Loading review detail" />}
+        {detail.loading && selected && <LoadingPanel label="검수 상세를 불러오는 중" />}
         {detail.error && <ErrorState error={detail.error} />}
-        {!selected && <EmptyState title="Select a submission" />}
+        {!selected && <EmptyState title="검수 대상을 선택하세요" />}
         {detail.data && (
           <article className="review-detail">
             <h2>{detail.data.title}</h2>
             <p>{detail.data.summary}</p>
             <dl className="metadata-grid">
-              <dt>Category</dt>
+              <dt>분류</dt>
               <dd>{detail.data.category.name}</dd>
-              <dt>Audience</dt>
+              <dt>대상</dt>
               <dd>{detail.data.audience.name}</dd>
-              <dt>Author</dt>
+              <dt>작성자</dt>
               <dd>{detail.data.author?.displayName}</dd>
-              <dt>Attachments</dt>
+              <dt>첨부</dt>
               <dd>{detail.data.attachments.length}</dd>
             </dl>
             <div className="button-group">
-              <button onClick={() => decide("APPROVE")}>Approve</button>
-              <button onClick={() => decide("REQUEST_CHANGES")}>Request Changes</button>
-              <button onClick={() => decide("REJECT")}>Reject</button>
-              {detail.data.workflow?.latestDecision === "APPROVED" && <button onClick={publish}>Publish</button>}
+              <button onClick={() => decide("APPROVE")}>승인</button>
+              <button onClick={() => decide("REQUEST_CHANGES")}>수정 요청</button>
+              <button onClick={() => decide("REJECT")}>반려</button>
+              {detail.data.workflow?.latestDecision === "APPROVED" && <button onClick={publish}>발행</button>}
             </div>
           </article>
         )}

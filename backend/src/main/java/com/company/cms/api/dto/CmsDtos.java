@@ -14,6 +14,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.time.LocalDate;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -310,5 +311,162 @@ public final class CmsDtos {
         Instant occurredAt,
         String requestId
     ) {
+    }
+
+    public record HealthComponent(String name, String status, String message) {
+    }
+
+    public record HealthCheckResponse(String status, List<HealthComponent> components, Instant checkedAt) {
+    }
+
+    public record BackupIssueDto(String id, String issueType, String targetRef, String severity, String message) {
+    }
+
+    public record BackupJobDto(
+        String id,
+        String jobType,
+        String scope,
+        String status,
+        Instant backupPoint,
+        String storageLocation,
+        String consistencyResult,
+        String requestedBy,
+        Instant startedAt,
+        Instant finishedAt,
+        List<BackupIssueDto> issues
+    ) {
+    }
+
+    public record BackupRequest(@NotBlank String scope, String reason) {
+    }
+
+    public record RestoreRequest(@NotBlank String backupJobId, String reason) {
+    }
+
+    public record MigrationItemDto(String id, String sourceIdentifier, String targetType, String targetId, String status, String errorMessage) {
+    }
+
+    public record MigrationBatchDto(
+        String id,
+        String sourceName,
+        String sourceFormat,
+        String status,
+        int totalCount,
+        int successCount,
+        int failureCount,
+        int duplicateCount,
+        String validationSummary,
+        Instant startedAt,
+        Instant finishedAt,
+        String requestedBy,
+        List<MigrationItemDto> items
+    ) {
+    }
+
+    public record MigrationRequest(@NotBlank String sourceName, @NotBlank String sourceFormat, Integer totalCount) {
+    }
+
+    public record SoftwareAssetDto(
+        String id,
+        String name,
+        String version,
+        String assetType,
+        String licenseName,
+        String usageScope,
+        String reviewStatus,
+        String supportStatus,
+        Instant updatedAt,
+        List<VulnerabilityFindingDto> vulnerabilities
+    ) {
+    }
+
+    public record SoftwareAssetRequest(
+        @NotBlank String name,
+        @NotBlank String version,
+        @NotBlank String assetType,
+        @NotBlank String licenseName,
+        @NotBlank String usageScope,
+        @NotBlank String reviewStatus,
+        String supportStatus
+    ) {
+    }
+
+    public record VulnerabilityFindingDto(
+        String id,
+        String softwareAssetId,
+        String externalId,
+        String severity,
+        String impactScope,
+        String actionPlan,
+        String status,
+        LocalDate dueDate,
+        Instant resolvedAt
+    ) {
+    }
+
+    public record VulnerabilityRequest(
+        @NotBlank String externalId,
+        @NotBlank String severity,
+        @NotBlank String impactScope,
+        @NotBlank String actionPlan,
+        @NotBlank String status,
+        LocalDate dueDate
+    ) {
+    }
+
+    public record DeploymentRecordDto(
+        String id,
+        String environment,
+        String sourceCommit,
+        String buildNumber,
+        String artifactVersion,
+        String testResult,
+        String approvalStatus,
+        String deployedBy,
+        Instant deployedAt,
+        boolean rollbackAvailable,
+        boolean blockedByGovernance
+    ) {
+    }
+
+    public record DeploymentRecordRequest(
+        @NotBlank String environment,
+        @NotBlank String sourceCommit,
+        @NotBlank String buildNumber,
+        @NotBlank String artifactVersion,
+        @NotBlank String testResult,
+        @NotBlank String approvalStatus,
+        Boolean rollbackAvailable
+    ) {
+    }
+
+    public record ProjectRegistryItem(
+        String id,
+        String registryType,
+        String title,
+        String owner,
+        String status,
+        LocalDate startDate,
+        LocalDate endDate,
+        Integer progressPercent,
+        String impactAnalysis,
+        String reason,
+        Instant updatedAt
+    ) {
+    }
+
+    public record ProjectRegistryRequest(
+        @NotBlank String title,
+        @NotBlank String owner,
+        @NotBlank String status,
+        LocalDate startDate,
+        LocalDate endDate,
+        Integer progressPercent,
+        String impactAnalysis,
+        String reason
+    ) {
+    }
+
+    public record ProjectStatusRequest(@NotBlank String status, String impactAnalysis, String reason) {
     }
 }

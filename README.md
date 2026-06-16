@@ -1,13 +1,13 @@
-# CMS4
+# Markdown CMS
 
-Internal CMS MVP for company knowledge articles, document records, notices, acknowledgements, governance, and audit.
+Markdown-based CMS for administrator authoring, review, publication, portal discovery, attachments, operations checks, project registries, and deployment/software governance.
 
 ## Structure
 
-- `backend/`: Spring Boot REST API with controller, service, repository, domain, DTO, and security layers
-- `frontend/`: React TypeScript portal, authoring, review, editor, and admin UI
+- `backend/`: Java 17 Spring Boot REST API with controller, service, repository, domain, DTO, and security layers
+- `frontend/`: React TypeScript portal, authoring, review, editor, operations, governance, and admin UI
 - `infra/db/migrations/`: PostgreSQL schema and search migrations
-- `docs/cms-quickstart.md`: preview, validation, backup, restore, and operations notes
+- `docs/`: preview, validation, backup, restore, deployment, security, and operations notes
 
 ## Branch Preview
 
@@ -17,4 +17,4 @@ docker compose up --build
 
 Open `http://localhost:5173`. The API is published at `http://localhost:8080`.
 
-The UI header includes a development persona selector for Employee, Author, Reviewer, Editor, and Admin workflows.
+The UI header includes a development persona selector for user, author, reviewer, editor, operator, and admin workflows.

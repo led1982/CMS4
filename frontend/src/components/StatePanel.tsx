@@ -1,7 +1,7 @@
 import { ApiError } from "../services/apiClient";
 import type { ReactNode } from "react";
 
-export function LoadingPanel({ label = "Loading" }: { label?: string }) {
+export function LoadingPanel({ label = "불러오는 중" }: { label?: string }) {
   return (
     <div className="state-panel" role="status" aria-live="polite">
       {label}

@@ -40,6 +40,7 @@ public class GovernanceRepository {
         roleAssignments.put("ra-author", new RoleAssignment("ra-author", "author", RoleCode.AUTHOR, "CATEGORY", HR_POLICIES_CATEGORY_ID, Instant.now(), null));
         roleAssignments.put("ra-reviewer", new RoleAssignment("ra-reviewer", "reviewer", RoleCode.REVIEWER, "CATEGORY", HR_POLICIES_CATEGORY_ID, Instant.now(), null));
         roleAssignments.put("ra-editor", new RoleAssignment("ra-editor", "editor", RoleCode.EDITOR, "GLOBAL", null, Instant.now(), null));
+        roleAssignments.put("ra-operator", new RoleAssignment("ra-operator", "operator", RoleCode.OPERATOR, "GLOBAL", null, Instant.now(), null));
         roleAssignments.put("ra-admin", new RoleAssignment("ra-admin", "admin", RoleCode.ADMINISTRATOR, "GLOBAL", null, Instant.now(), null));
     }
 

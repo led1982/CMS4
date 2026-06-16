@@ -42,3 +42,83 @@ paths:
       responses:
         "201":
           description: Acknowledgement recorded
+  /api/ops/health:
+    get:
+      responses:
+        "200":
+          description: Operator health check
+        "403":
+          description: Non-operator access denied
+  /api/ops/audit-logs:
+    get:
+      responses:
+        "200":
+          description: Operator audit log search
+  /api/ops/backups:
+    get:
+      responses:
+        "200":
+          description: Backup job list
+    post:
+      responses:
+        "201":
+          description: Manual backup job created
+  /api/ops/restores:
+    post:
+      responses:
+        "200":
+          description: Restore job completed with consistency result
+  /api/ops/migrations:
+    get:
+      responses:
+        "200":
+          description: Migration batch list
+    post:
+      responses:
+        "201":
+          description: Migration batch executed
+  /api/admin/software-assets:
+    get:
+      responses:
+        "200":
+          description: Software asset list
+    post:
+      responses:
+        "201":
+          description: Software asset registered
+  /api/admin/software-assets/{assetId}/vulnerabilities:
+    get:
+      responses:
+        "200":
+          description: Vulnerability findings for asset
+    post:
+      responses:
+        "201":
+          description: Vulnerability finding registered
+  /api/admin/deployment-records:
+    get:
+      responses:
+        "200":
+          description: Deployment records
+    post:
+      responses:
+        "201":
+          description: Deployment record registered
+        "409":
+          description: Governance gate blocks approval
+  /api/admin/project/{registryType}:
+    get:
+      responses:
+        "200":
+          description: Project registry items
+    post:
+      responses:
+        "201":
+          description: Project registry item registered
+        "400":
+          description: Registry validation failed
+  /api/admin/project/{registryType}/{itemId}:
+    patch:
+      responses:
+        "200":
+          description: Project registry status updated

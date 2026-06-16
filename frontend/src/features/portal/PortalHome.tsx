@@ -1,28 +1,28 @@
 import { Link } from "react-router-dom";
 import { EmptyState, ErrorState, LoadingPanel } from "../../components/StatePanel";
 import { PriorityBadge, StatusBadge } from "../../components/StatusBadge";
-import { formatDate, useApi } from "../../services/apiClient";
+import { formatAcknowledgementStatus, formatContentType, formatDate, useApi } from "../../services/apiClient";
 import { getPortalHome } from "./portalApi";
 
 export function PortalHome() {
   const { data, error, loading } = useApi(getPortalHome, []);
 
-  if (loading) return <LoadingPanel label="Loading portal home" />;
+  if (loading) return <LoadingPanel label="포털 홈을 불러오는 중" />;
   if (error) return <ErrorState error={error} />;
-  if (!data) return <EmptyState title="Portal content is unavailable" />;
+  if (!data) return <EmptyState title="포털 콘텐츠를 사용할 수 없습니다" />;
 
   return (
     <div className="page-grid portal-home">
       <section className="section-full">
         <div className="section-heading">
-          <h1>Portal Home</h1>
+          <h1>포털 홈</h1>
           <Link className="button-link" to="/search">
-            Search
+            검색
           </Link>
         </div>
         <div className="notice-strip">
           {data.requiredNotices.length === 0 ? (
-            <EmptyState title="No required notices are pending" />
+            <EmptyState title="확인이 필요한 공지가 없습니다" />
           ) : (
             data.requiredNotices.map((item) => (
               <article className="content-row content-row-urgent" key={item.id}>
@@ -32,7 +32,7 @@ export function PortalHome() {
                 </div>
                 <div className="row-meta">
                   <PriorityBadge priority={item.priority} />
-                  <span>{item.acknowledgementStatus}</span>
+                  <span>{formatAcknowledgementStatus(item.acknowledgementStatus)}</span>
                 </div>
               </article>
             ))
@@ -41,7 +41,7 @@ export function PortalHome() {
       </section>
 
       <section>
-        <h2>Pinned Content</h2>
+        <h2>고정 콘텐츠</h2>
         <div className="list-stack">
           {data.pinnedContent.map((item) => (
             <article className="content-row" key={item.id}>
@@ -56,7 +56,7 @@ export function PortalHome() {
       </section>
 
       <section>
-        <h2>Categories</h2>
+        <h2>폴더</h2>
         <div className="category-list">
           {data.categories.map((category) => (
             <Link key={category.id} to={`/search?categoryId=${category.id}`}>
@@ -67,12 +67,12 @@ export function PortalHome() {
       </section>
 
       <section className="section-full">
-        <h2>Recently Updated</h2>
+        <h2>최근 수정</h2>
         <div className="table-list">
           {data.recentContent.map((item) => (
             <Link className="table-row" to={`/content/${item.id}`} key={item.id}>
               <span>{item.title}</span>
-              <span>{item.contentType.replace("_", " ")}</span>
+              <span>{formatContentType(item.contentType)}</span>
               <span>{item.category.name}</span>
               <StatusBadge status={item.status} />
               <span>{formatDate(item.updatedAt)}</span>
