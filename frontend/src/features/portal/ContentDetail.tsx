@@ -16,10 +16,11 @@ export function ContentDetail() {
   if (error) return <ErrorState error={error} />;
   if (!data) return <EmptyState title="Content is unavailable" />;
 
-  const html = marked.parse(data.body ?? "") as string;
+  const content = data;
+  const html = marked.parse(content.body ?? "") as string;
 
   async function downloadAttachment(attachmentId: string) {
-    const download = await getAttachmentDownload(data.id, attachmentId);
+    const download = await getAttachmentDownload(content.id, attachmentId);
     window.location.assign(download.downloadUrl);
   }
 
@@ -28,28 +29,28 @@ export function ContentDetail() {
       <header className="detail-header">
         <div>
           <Link to="/search">Search results</Link>
-          <h1>{data.title}</h1>
-          <p>{data.summary}</p>
+          <h1>{content.title}</h1>
+          <p>{content.summary}</p>
           <div className="meta-line">
-            <StatusBadge status={data.status} />
-            <PriorityBadge priority={data.priority} />
-            <span>{data.category.name}</span>
-            <span>Updated {formatDate(data.updatedAt)}</span>
+            <StatusBadge status={content.status} />
+            <PriorityBadge priority={content.priority} />
+            <span>{content.category.name}</span>
+            <span>Updated {formatDate(content.updatedAt)}</span>
           </div>
         </div>
       </header>
 
-      <AcknowledgementPanel content={data} onAcknowledged={() => setRefresh((value) => value + 1)} />
+      <AcknowledgementPanel content={content} onAcknowledged={() => setRefresh((value) => value + 1)} />
 
       <section className="markdown-body" dangerouslySetInnerHTML={{ __html: html }} />
 
       <section>
         <h2>Attachments</h2>
-        {data.attachments.length === 0 ? (
+        {content.attachments.length === 0 ? (
           <EmptyState title="No attachments" />
         ) : (
           <div className="table-list">
-            {data.attachments.map((attachment) => (
+            {content.attachments.map((attachment) => (
               <button className="table-row as-button" key={attachment.id} onClick={() => downloadAttachment(attachment.id)}>
                 <span>{attachment.fileName}</span>
                 <span>{attachment.mimeType}</span>
