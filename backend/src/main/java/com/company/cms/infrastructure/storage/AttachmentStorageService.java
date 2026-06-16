@@ -72,4 +72,29 @@ public class AttachmentStorageService {
         auditService.record(context.currentUser().id(), "DOWNLOADED", "ATTACHMENT", attachment.getId(), "Authorized attachment download");
         return attachment;
     }
+
+    public Attachment download(String attachmentId, CmsSecurityContext context) {
+        var attachment = contentRepository.getAttachment(attachmentId);
+        return download(attachment.getContentItemId(), attachmentId, context);
+    }
+
+    public Attachment convertPdf(String attachmentId, CmsSecurityContext context) {
+        var attachment = contentRepository.getAttachment(attachmentId);
+        var item = contentRepository.get(attachment.getContentItemId());
+        if (!authorizationPolicy.canCreateContent(context) && !context.currentUser().id().equals(item.getAuthorUserId())) {
+            throw ApiException.forbidden("Only content managers can request PDF conversion");
+        }
+        auditService.record(context.currentUser().id(), "PDF_CONVERSION_REQUESTED", "ATTACHMENT", attachment.getId(), "Requested PDF conversion validation");
+        return attachment;
+    }
+
+    public void delete(String attachmentId, CmsSecurityContext context) {
+        var attachment = contentRepository.getAttachment(attachmentId);
+        var item = contentRepository.get(attachment.getContentItemId());
+        if (!authorizationPolicy.canCreateContent(context) && !authorizationPolicy.canAdminister(context)) {
+            throw ApiException.forbidden("Only content managers can delete attachments");
+        }
+        contentRepository.deleteAttachment(attachmentId);
+        auditService.record(context.currentUser().id(), "ATTACHMENT_DELETED", "ATTACHMENT", attachment.getId(), "Deleted attachment metadata");
+    }
 }

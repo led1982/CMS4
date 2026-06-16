@@ -17,6 +17,6 @@ describe("content workflow", () => {
     renderWithRouter(<AuthorWorkspace />);
 
     expect(await screen.findByText("Annual Security Awareness Notice")).toBeInTheDocument();
-    expect(screen.getByText("Draft")).toBeInTheDocument();
+    expect(screen.getByText("초안")).toBeInTheDocument();
   });
 });

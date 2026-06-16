@@ -16,22 +16,22 @@ export function AuditLog() {
   return (
     <div className="page-layout with-sidebar">
       <aside className="side-panel admin-nav">
-        <a href="/admin/taxonomy">Taxonomy</a>
-        <a href="/admin/access">Access</a>
-        <a href="/admin/audit">Audit</a>
+        <a href="/admin/taxonomy">분류</a>
+        <a href="/admin/access">권한</a>
+        <a href="/admin/audit">감사</a>
       </aside>
       <section>
-        <h1>Audit Log</h1>
+        <h1>감사 로그</h1>
         <form className="filter-form horizontal" onSubmit={submit}>
           <label>
-            Action
+            작업
             <input value={action} onChange={(event) => setAction(event.target.value)} />
           </label>
-          <button type="submit">Filter</button>
+          <button type="submit">필터</button>
         </form>
-        {events.loading && <LoadingPanel label="Loading audit events" />}
+        {events.loading && <LoadingPanel label="감사 로그를 불러오는 중" />}
         {events.error && <ErrorState error={events.error} />}
-        {events.data?.items.length === 0 && <EmptyState title="No audit events" />}
+        {events.data?.items.length === 0 && <EmptyState title="감사 로그가 없습니다" />}
         <div className="table-list">
           {events.data?.items.map((event) => (
             <div className="table-row" key={event.id}>

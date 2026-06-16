@@ -74,6 +74,18 @@ public class TaxonomyService {
         return updated;
     }
 
+    public void deleteCategory(String categoryId, CmsSecurityContext context) {
+        requireAdmin(context);
+        if (governanceRepository.hasChildCategories(categoryId)) {
+            throw ApiException.conflict("Category has child categories and cannot be deleted");
+        }
+        if (isReferencedByPublishedContent(categoryId)) {
+            throw ApiException.conflict("Category is referenced by content; reassign or delete content first");
+        }
+        governanceRepository.deleteCategory(categoryId);
+        auditService.record(context.currentUser().id(), "TAXONOMY_CHANGED", "CATEGORY", categoryId, "Deleted category");
+    }
+
     public List<Category.Tag> tags() {
         return governanceRepository.listTags();
     }

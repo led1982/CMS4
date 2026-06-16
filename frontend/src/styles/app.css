@@ -10,8 +10,9 @@
   --muted: #64706d;
   --surface: #ffffff;
   --surface-strong: #edf3f1;
-  --accent: #147d64;
-  --accent-strong: #0f604d;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --success: #0f766e;
   --warning: #9a5b00;
   --danger: #b42318;
   --info: #2d5f88;
@@ -28,7 +29,7 @@ body {
 }
 
 a {
-  color: #0f604d;
+  color: var(--accent-strong);
   font-weight: 600;
   text-decoration: none;
 }
@@ -190,16 +191,20 @@ h2 {
   grid-column: 1 / -1;
 }
 
-section,
 .side-panel,
 .metadata-panel,
 .workflow-panel,
 .action-panel,
-.state-panel {
+.state-panel,
+.review-detail {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 18px;
+}
+
+section {
+  min-width: 0;
 }
 
 .section-heading {
@@ -273,27 +278,45 @@ section,
 }
 
 .status-published,
-.priority-pinned {
+.status-success,
+.status-approved,
+.status-done,
+.priority-pinned,
+.health-up {
   background: #dcf6ea;
-  color: #0f604d;
+  color: var(--success);
 }
 
 .status-draft,
 .status-in-review,
-.status-scheduled {
+.status-scheduled,
+.status-requested,
+.status-analyzed,
+.status-ready,
+.status-pending {
   background: #e5eef7;
   color: var(--info);
 }
 
 .status-rejected,
 .status-deleted,
-.priority-urgent {
+.status-failed,
+.status-prohibited,
+.status-critical,
+.priority-urgent,
+.health-down {
   background: #fde7e5;
   color: var(--danger);
 }
 
 .status-archived,
 .status-expired,
+.status-unpublished,
+.status-partial-failed,
+.status-delayed,
+.status-conditionally-approved,
+.status-restricted,
+.health-degraded,
 .priority-normal {
   background: #ecefed;
   color: #42504c;
@@ -467,6 +490,60 @@ section,
   gap: 8px;
 }
 
+.workbench-shell {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: calc(100vh - 64px);
+}
+
+.app-sidebar {
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  padding: 18px 14px;
+}
+
+.app-sidebar nav,
+.nav-group {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-group {
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 14px;
+}
+
+.nav-group + .nav-group {
+  padding-top: 10px;
+}
+
+.nav-group > span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.nav-group a {
+  border-radius: 6px;
+  color: #33403c;
+  padding: 8px 10px;
+}
+
+.nav-group a.active {
+  background: #e8f0ff;
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.workbench-content {
+  max-width: none;
+}
+
+.ops-row,
+.project-row {
+  grid-template-columns: minmax(180px, 1fr) minmax(120px, 0.7fr) minmax(100px, 0.6fr) minmax(120px, 0.6fr) minmax(180px, 1fr);
+}
+
 .state-panel {
   color: var(--muted);
   min-height: 54px;
@@ -496,8 +573,14 @@ section,
   .page-grid,
   .page-layout.with-sidebar,
   .editor-layout,
-  .editor-split {
+  .editor-split,
+  .workbench-shell {
     grid-template-columns: 1fr;
+  }
+
+  .app-sidebar {
+    border-bottom: 1px solid var(--border);
+    border-right: 0;
   }
 
   .table-row,

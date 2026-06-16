@@ -148,6 +148,20 @@ public class ContentWorkflowService {
         return item;
     }
 
+    public ContentItem unpublish(String contentId, CmsSecurityContext context) {
+        var item = contentRepository.get(contentId);
+        if (!authorizationPolicy.canPublish(context)) {
+            throw ApiException.forbidden("Only reviewers, editors, or administrators can unpublish content");
+        }
+        if (item.getStatus() != ContentStatus.PUBLISHED && item.getStatus() != ContentStatus.SCHEDULED) {
+            throw ApiException.conflict("Only published or scheduled content can be unpublished");
+        }
+        item.unpublish();
+        contentRepository.save(item);
+        auditService.record(context.currentUser().id(), "UNPUBLISHED", "CONTENT_ITEM", item.getId(), "Unpublished content");
+        return item;
+    }
+
     public void delete(String contentId, CmsSecurityContext context) {
         var item = contentRepository.get(contentId);
         if (!authorizationPolicy.canCreateContent(context) && !authorizationPolicy.canAdminister(context)) {

@@ -118,6 +118,12 @@ public class ContentRepository {
         return attachment;
     }
 
+    public void deleteAttachment(String attachmentId) {
+        if (attachments.remove(attachmentId) == null) {
+            throw ApiException.notFound("Attachment was not found");
+        }
+    }
+
     public ReviewDecision saveReviewDecision(ReviewDecision decision) {
         reviewDecisions.put(decision.id(), decision);
         return decision;

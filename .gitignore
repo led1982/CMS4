@@ -1,8 +1,14 @@
 .gradle/
+dist/
 build/
+coverage/
+.next/
+.vite/
+.cache/
 backend/build/
 frontend/dist/
 frontend/node_modules/
 node_modules/
 .env
 *.log
+*.local

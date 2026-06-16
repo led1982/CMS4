@@ -29,6 +29,14 @@ public class AuthorizationPolicy {
         return context.hasAnyRole(RoleCode.EDITOR, RoleCode.ADMINISTRATOR);
     }
 
+    public boolean canOperate(CmsSecurityContext context) {
+        return context.hasAnyRole(RoleCode.OPERATOR, RoleCode.ADMINISTRATOR);
+    }
+
+    public boolean canManageProject(CmsSecurityContext context) {
+        return context.hasAnyRole(RoleCode.PM, RoleCode.ADMINISTRATOR);
+    }
+
     public boolean canViewContent(CmsSecurityContext context, ContentItem item) {
         if (context.hasAnyRole(RoleCode.ADMINISTRATOR, RoleCode.EDITOR)) {
             return item.getStatus() != ContentStatus.DELETED;

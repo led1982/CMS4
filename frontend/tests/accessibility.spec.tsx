@@ -19,7 +19,7 @@ describe("accessibility smoke", () => {
 
     renderWithRouter(<AppShell />);
 
-    expect(screen.getByRole("navigation", { name: "Primary" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "포털 메뉴" })).toBeInTheDocument();
     expect(screen.getByRole("search")).toBeInTheDocument();
     expect(await screen.findByText("Portal Home")).toBeInTheDocument();
   });

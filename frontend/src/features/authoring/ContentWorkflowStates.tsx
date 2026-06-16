@@ -6,19 +6,19 @@ export function ContentWorkflowStates({ content }: { content: ContentDetail }) {
     <aside className="workflow-panel">
       <h2>Workflow</h2>
       <dl>
-        <dt>Status</dt>
+        <dt>상태</dt>
         <dd>
           <StatusBadge status={content.status} />
         </dd>
-        <dt>Owner</dt>
+        <dt>담당자</dt>
         <dd>{content.owner.displayName}</dd>
-        <dt>Audience</dt>
+        <dt>대상</dt>
         <dd>{content.audience.name}</dd>
-        <dt>Revision</dt>
+        <dt>리비전</dt>
         <dd>{content.revisionNumber}</dd>
-        <dt>Latest decision</dt>
-        <dd>{content.workflow?.latestDecision ?? "None"}</dd>
-        <dt>Comments</dt>
+        <dt>최근 결정</dt>
+        <dd>{content.workflow?.latestDecision ?? "없음"}</dd>
+        <dt>코멘트</dt>
         <dd>{content.workflow?.latestComments ?? "-"}</dd>
       </dl>
     </aside>
