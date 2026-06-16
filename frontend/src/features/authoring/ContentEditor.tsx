@@ -59,7 +59,7 @@ export function ContentEditor() {
       .map((line) => line.replace(/^#+\s*/, ""));
   }, [draft.body]);
 
-  if (contentState.loading || categoryState.loading) return <LoadingPanel label="Loading editor" />;
+  if (contentState.loading || categoryState.loading) return <LoadingPanel label="편집기를 불러오는 중" />;
   if (contentState.error) return <ErrorState error={contentState.error} />;
   if (categoryState.error) return <ErrorState error={categoryState.error} />;
 
@@ -72,7 +72,7 @@ export function ContentEditor() {
         ? await updateContent(content.id, { ...draft, versionToken: content.versionToken, changeSummary: "Draft save" })
         : await createContent(draft);
       setContent(saved);
-      setMessage("Draft saved");
+      setMessage("임시 문서가 저장되었습니다.");
       if (!content) {
         navigate(`/author/${saved.id}`, { replace: true });
       }
@@ -93,7 +93,7 @@ export function ContentEditor() {
     try {
       const submitted = await submitForReview(content.id, content.versionToken, "Submitted from editor");
       setContent(submitted);
-      setMessage("Submitted for review");
+      setMessage("검수 요청이 완료되었습니다.");
     } catch (reason) {
       setError(reason as Error);
     } finally {
@@ -103,7 +103,7 @@ export function ContentEditor() {
 
   async function addAttachment() {
     if (!content) {
-      setMessage("Save the draft before adding attachments");
+      setMessage("첨부파일을 추가하기 전에 임시 문서를 저장하세요.");
       return;
     }
     const updated = await attachFile(content.id, { fileName: "policy-reference.pdf", mimeType: "application/pdf", sizeBytes: 256000 });
@@ -116,50 +116,50 @@ export function ContentEditor() {
     <div className="editor-layout">
       <form className="editor-main" onSubmit={save}>
         <div className="section-heading">
-          <h1>{content ? "Edit Content" : "New Content"}</h1>
+          <h1>{content ? "문서 편집" : "새 문서"}</h1>
           <div className="button-group">
             <button type="submit" disabled={saving}>
-              Save Draft
+              저장
             </button>
             <button type="button" disabled={saving || content?.status === "IN_REVIEW"} onClick={submit}>
-              Submit
+              검수 요청
             </button>
           </div>
         </div>
         {message && <p className="inline-success">{message}</p>}
         {error && <ErrorState error={error} />}
         <label>
-          Title
+          제목
           <input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} required />
         </label>
         <label>
-          Summary
+          요약
           <textarea value={draft.summary} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} rows={2} />
         </label>
         <div className="editor-split">
           <label>
-            Markdown
+            마크다운
             <textarea value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} rows={18} />
           </label>
           <section className="preview-pane">
-            <h2>Preview</h2>
+            <h2>미리보기</h2>
             <div className="markdown-body" dangerouslySetInnerHTML={{ __html: marked.parse(draft.body ?? "") as string }} />
           </section>
         </div>
       </form>
 
       <aside className="metadata-panel">
-        {content ? <ContentWorkflowStates content={content} /> : <EmptyState title="Draft metadata" />}
+        {content ? <ContentWorkflowStates content={content} /> : <EmptyState title="임시 문서 메타데이터" />}
         <label>
-          Content type
+          문서 유형
           <select value={draft.contentType} onChange={(event) => setDraft({ ...draft, contentType: event.target.value as ContentType })}>
-            <option value="NOTICE">Notice</option>
-            <option value="KNOWLEDGE_ARTICLE">Knowledge article</option>
-            <option value="DOCUMENT_RECORD">Document record</option>
+            <option value="NOTICE">공지</option>
+            <option value="KNOWLEDGE_ARTICLE">지식 문서</option>
+            <option value="DOCUMENT_RECORD">문서 기록</option>
           </select>
         </label>
         <label>
-          Category
+          분류
           <select value={draft.categoryId} onChange={(event) => setDraft({ ...draft, categoryId: event.target.value })}>
             {flattenCategories(categories).map((category) => (
               <option key={category.id} value={category.id}>
@@ -169,11 +169,11 @@ export function ContentEditor() {
           </select>
         </label>
         <label>
-          Priority
+          우선순위
           <select value={draft.priority} onChange={(event) => setDraft({ ...draft, priority: event.target.value as Priority })}>
-            <option value="NORMAL">Normal</option>
-            <option value="PINNED">Pinned</option>
-            <option value="URGENT">Urgent</option>
+            <option value="NORMAL">일반</option>
+            <option value="PINNED">고정</option>
+            <option value="URGENT">긴급</option>
           </select>
         </label>
         <label className="checkbox-row">
@@ -182,16 +182,16 @@ export function ContentEditor() {
             checked={Boolean(draft.requiresAcknowledgement)}
             onChange={(event) => setDraft({ ...draft, requiresAcknowledgement: event.target.checked })}
           />
-          Requires acknowledgement
+          확인 필요
         </label>
         <section>
-          <h2>Table of Contents</h2>
-          {toc.length === 0 ? <EmptyState title="No headings" /> : <ol>{toc.map((heading) => <li key={heading}>{heading}</li>)}</ol>}
+          <h2>목차</h2>
+          {toc.length === 0 ? <EmptyState title="제목이 없습니다" /> : <ol>{toc.map((heading) => <li key={heading}>{heading}</li>)}</ol>}
         </section>
         <section>
-          <h2>Attachments</h2>
+          <h2>첨부파일</h2>
           <button type="button" onClick={addAttachment}>
-            Add PDF
+            PDF 추가
           </button>
           {content?.attachments.map((attachment) => (
             <p key={attachment.id}>

@@ -10,8 +10,9 @@
   --muted: #64706d;
   --surface: #ffffff;
   --surface-strong: #edf3f1;
-  --accent: #147d64;
-  --accent-strong: #0f604d;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --success: #15803d;
   --warning: #9a5b00;
   --danger: #b42318;
   --info: #2d5f88;
@@ -28,7 +29,7 @@ body {
 }
 
 a {
-  color: #0f604d;
+  color: var(--accent-strong);
   font-weight: 600;
   text-decoration: none;
 }
@@ -273,9 +274,11 @@ section,
 }
 
 .status-published,
-.priority-pinned {
+.priority-pinned,
+.health-up,
+.review-approved {
   background: #dcf6ea;
-  color: #0f604d;
+  color: var(--success);
 }
 
 .status-draft,
@@ -287,14 +290,19 @@ section,
 
 .status-rejected,
 .status-deleted,
-.priority-urgent {
+.priority-urgent,
+.health-down,
+.review-prohibited {
   background: #fde7e5;
   color: var(--danger);
 }
 
 .status-archived,
 .status-expired,
-.priority-normal {
+.priority-normal,
+.health-degraded,
+.review-restricted,
+.review-conditionally-approved {
   background: #ecefed;
   color: #42504c;
 }
@@ -467,6 +475,66 @@ section,
   gap: 8px;
 }
 
+.admin-nav a {
+  border-radius: 6px;
+  color: #33403c;
+  padding: 9px 10px;
+}
+
+.admin-nav a.active {
+  background: #e5eef7;
+  color: var(--accent-strong);
+}
+
+.compact-row {
+  grid-template-columns: minmax(130px, 1fr) 110px minmax(180px, 2fr) minmax(120px, 1fr);
+}
+
+.governance-row {
+  grid-template-columns: minmax(160px, 1fr) 120px 120px 180px 120px;
+}
+
+.deployment-row {
+  grid-template-columns: 80px minmax(120px, 1fr) 120px 140px 120px 150px 170px;
+}
+
+.project-row {
+  grid-template-columns: minmax(180px, 1.4fr) 120px 140px 90px minmax(180px, 1fr) 170px;
+}
+
+.registry-form {
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.subnav a {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #33403c;
+  padding: 8px 10px;
+}
+
+.subnav a.active {
+  background: #e5eef7;
+  border-color: #b7c8f4;
+  color: var(--accent-strong);
+}
+
 .state-panel {
   color: var(--muted);
   min-height: 54px;
@@ -501,7 +569,11 @@ section,
   }
 
   .table-row,
-  .table-row.as-button {
+  .table-row.as-button,
+  .compact-row,
+  .governance-row,
+  .deployment-row,
+  .project-row {
     grid-template-columns: 1fr;
   }
 

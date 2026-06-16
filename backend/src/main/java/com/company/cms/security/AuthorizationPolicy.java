@@ -25,6 +25,10 @@ public class AuthorizationPolicy {
         return context.hasAnyRole(RoleCode.ADMINISTRATOR);
     }
 
+    public boolean canOperate(CmsSecurityContext context) {
+        return context.hasAnyRole(RoleCode.OPERATOR, RoleCode.ADMINISTRATOR);
+    }
+
     public boolean canViewReports(CmsSecurityContext context) {
         return context.hasAnyRole(RoleCode.EDITOR, RoleCode.ADMINISTRATOR);
     }

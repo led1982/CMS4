@@ -72,7 +72,8 @@ public class CmsSecurityContext {
             "author", new UserAccount("author", "A001", "Author User", "author@example.com", "People", List.of(RoleCode.EMPLOYEE, RoleCode.AUTHOR)),
             "reviewer", new UserAccount("reviewer", "R001", "Reviewer User", "reviewer@example.com", "People", List.of(RoleCode.EMPLOYEE, RoleCode.REVIEWER)),
             "editor", new UserAccount("editor", "ED01", "Editor User", "editor@example.com", "Communications", List.of(RoleCode.EMPLOYEE, RoleCode.EDITOR)),
-            "admin", new UserAccount("admin", "AD01", "Admin User", "admin@example.com", "IT", List.of(RoleCode.EMPLOYEE, RoleCode.AUTHOR, RoleCode.REVIEWER, RoleCode.EDITOR, RoleCode.ADMINISTRATOR))
+            "operator", new UserAccount("operator", "O001", "Operator User", "operator@example.com", "IT Operations", List.of(RoleCode.EMPLOYEE, RoleCode.OPERATOR)),
+            "admin", new UserAccount("admin", "AD01", "Admin User", "admin@example.com", "IT", List.of(RoleCode.EMPLOYEE, RoleCode.AUTHOR, RoleCode.REVIEWER, RoleCode.EDITOR, RoleCode.OPERATOR, RoleCode.ADMINISTRATOR))
         );
 
         private Personas() {
@@ -110,10 +111,17 @@ public class CmsSecurityContext {
             if (roles.contains(RoleCode.EDITOR) || roles.contains(RoleCode.ADMINISTRATOR)) {
                 capabilities.add("ACK_REPORT");
             }
+            if (roles.contains(RoleCode.OPERATOR) || roles.contains(RoleCode.ADMINISTRATOR)) {
+                capabilities.add("OPS_HEALTH");
+                capabilities.add("OPS_BACKUP");
+                capabilities.add("OPS_AUDIT_READ");
+            }
             if (roles.contains(RoleCode.ADMINISTRATOR)) {
                 capabilities.add("ADMIN_TAXONOMY");
                 capabilities.add("ADMIN_ACCESS");
                 capabilities.add("AUDIT_READ");
+                capabilities.add("SOFTWARE_GOVERNANCE");
+                capabilities.add("PROJECT_REGISTRY");
             }
             return List.copyOf(capabilities);
         }

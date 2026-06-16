@@ -17,6 +17,6 @@ describe("acknowledgements", () => {
     renderWithRouter(<MyAcknowledgements />);
 
     expect(await screen.findByText("Annual Security Awareness Notice")).toBeInTheDocument();
-    expect(screen.getByText("PENDING")).toBeInTheDocument();
+    expect(screen.getByText("대기")).toBeInTheDocument();
   });
 });

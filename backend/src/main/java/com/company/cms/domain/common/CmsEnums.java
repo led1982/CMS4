@@ -32,6 +32,7 @@ public final class CmsEnums {
         AUTHOR,
         REVIEWER,
         EDITOR,
+        OPERATOR,
         ADMINISTRATOR
     }
 
