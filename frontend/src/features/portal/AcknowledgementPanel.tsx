@@ -17,7 +17,7 @@ export function AcknowledgementPanel({ content, onAcknowledged }: { content: Con
       await acknowledgeNotice(content.id);
       onAcknowledged();
     } catch (reason) {
-      setError(reason instanceof ApiError ? reason.payload.message : "Unable to acknowledge notice");
+      setError(reason instanceof ApiError ? reason.payload.message : "확인 처리에 실패했습니다");
     } finally {
       setSaving(false);
     }
@@ -26,12 +26,12 @@ export function AcknowledgementPanel({ content, onAcknowledged }: { content: Con
   return (
     <section className="action-panel">
       <div>
-        <h2>Acknowledgement</h2>
-        <p>Status: {content.acknowledgementStatus}</p>
+        <h2>확인 처리</h2>
+        <p>상태: {content.acknowledgementStatus}</p>
       </div>
       {content.acknowledgementStatus !== "COMPLETED" && (
         <button onClick={acknowledge} disabled={saving}>
-          {saving ? "Recording" : "Acknowledge"}
+          {saving ? "저장 중" : "확인"}
         </button>
       )}
       {error && <p className="inline-error">{error}</p>}

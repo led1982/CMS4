@@ -63,6 +63,16 @@ public class GovernanceRepository {
         return category;
     }
 
+    public void deleteCategory(String id) {
+        if (categories.remove(id) == null) {
+            throw ApiException.notFound("Category was not found");
+        }
+    }
+
+    public boolean hasChildCategories(String parentId) {
+        return categories.values().stream().anyMatch(category -> same(category.parentId(), parentId));
+    }
+
     public boolean categoryNameExists(String parentId, String name, String excludingId) {
         return categories.values().stream()
             .anyMatch(category -> !category.id().equals(excludingId)

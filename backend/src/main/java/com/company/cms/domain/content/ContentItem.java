@@ -104,7 +104,7 @@ public class ContentItem {
         this.requiresAcknowledgement = requiresAcknowledgement;
         this.effectiveFrom = effectiveFrom;
         this.expiresAt = expiresAt;
-        if (this.status == ContentStatus.PUBLISHED) {
+        if (this.status == ContentStatus.PUBLISHED || this.status == ContentStatus.UNPUBLISHED) {
             this.status = ContentStatus.DRAFT;
             this.revisionNumber++;
         }
@@ -171,6 +171,11 @@ public class ContentItem {
     public void archive() {
         status = ContentStatus.ARCHIVED;
         archivedAt = Instant.now();
+        touch();
+    }
+
+    public void unpublish() {
+        status = ContentStatus.UNPUBLISHED;
         touch();
     }
 

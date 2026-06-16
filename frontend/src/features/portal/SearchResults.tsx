@@ -38,27 +38,27 @@ export function SearchResults() {
         <h1>Search</h1>
         <form className="filter-form" onSubmit={submit}>
           <label>
-            Keyword
+            검색어
             <input value={query} onChange={(event) => setQuery(event.target.value)} />
           </label>
           <label>
-            Type
+            유형
             <select value={type} onChange={(event) => setType(event.target.value as ContentType | "")}>
-              <option value="">All</option>
-              <option value="KNOWLEDGE_ARTICLE">Knowledge article</option>
-              <option value="DOCUMENT_RECORD">Document record</option>
-              <option value="NOTICE">Notice</option>
+              <option value="">전체</option>
+              <option value="KNOWLEDGE_ARTICLE">지식 문서</option>
+              <option value="DOCUMENT_RECORD">문서 기록</option>
+              <option value="NOTICE">공지</option>
             </select>
           </label>
-          <button type="submit">Apply</button>
+          <button type="submit">적용</button>
         </form>
       </aside>
 
       <section>
-        <h2>{data ? `${data.page.totalItems} results` : "Results"}</h2>
-        {loading && <LoadingPanel label="Loading search results" />}
+        <h2>{data ? `검색 결과 ${data.page.totalItems}건` : "검색 결과"}</h2>
+        {loading && <LoadingPanel label="검색 결과를 불러오는 중" />}
         {error && <ErrorState error={error} />}
-        {data && data.items.length === 0 && <EmptyState title="No matching content" action={<Link to="/categories">Browse categories</Link>} />}
+        {data && data.items.length === 0 && <EmptyState title="일치하는 콘텐츠가 없습니다" action={<Link to="/categories">폴더 탐색</Link>} />}
         {data && data.items.length > 0 && (
           <div className="list-stack">
             {data.items.map((item) => (

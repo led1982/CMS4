@@ -16,6 +16,7 @@ public final class CmsEnums {
         REJECTED,
         SCHEDULED,
         PUBLISHED,
+        UNPUBLISHED,
         EXPIRED,
         ARCHIVED,
         DELETED
@@ -32,7 +33,9 @@ public final class CmsEnums {
         AUTHOR,
         REVIEWER,
         EDITOR,
-        ADMINISTRATOR
+        ADMINISTRATOR,
+        OPERATOR,
+        PM
     }
 
     public enum AudienceType {

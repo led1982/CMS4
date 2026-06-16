@@ -5,4 +5,11 @@ frontend/dist
 frontend/node_modules
 node_modules
 .gradle
+dist
+build
+coverage
+.next
+.vite
+.cache
 *.log
+*.local

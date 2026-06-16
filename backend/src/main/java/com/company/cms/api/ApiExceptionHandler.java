@@ -5,6 +5,7 @@ import com.company.cms.api.dto.CmsDtos.FieldError;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -18,7 +19,7 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ApiException.class)
     ResponseEntity<ErrorResponse> handleApiException(ApiException ex, HttpServletRequest request) {
         return ResponseEntity.status(ex.status())
-            .body(new ErrorResponse(ex.code(), ex.getMessage(), List.of(), request.getHeader("X-Request-Id")));
+            .body(new ErrorResponse(ex.code(), ex.getMessage(), List.of(), requestId(request)));
     }
 
     @ExceptionHandler({MethodArgumentNotValidException.class, BindException.class})
@@ -31,7 +32,7 @@ public class ApiExceptionHandler {
                 .map(error -> new FieldError(error.getField(), error.getDefaultMessage()))
                 .toList();
         return ResponseEntity.badRequest()
-            .body(new ErrorResponse("VALIDATION_FAILED", "Request validation failed", errors, request.getHeader("X-Request-Id")));
+            .body(new ErrorResponse("VALIDATION_FAILED", "Request validation failed", errors, requestId(request)));
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
@@ -40,19 +41,24 @@ public class ApiExceptionHandler {
             .map(violation -> new FieldError(violation.getPropertyPath().toString(), violation.getMessage()))
             .toList();
         return ResponseEntity.badRequest()
-            .body(new ErrorResponse("VALIDATION_FAILED", "Request validation failed", errors, request.getHeader("X-Request-Id")));
+            .body(new ErrorResponse("VALIDATION_FAILED", "Request validation failed", errors, requestId(request)));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex, HttpServletRequest request) {
         return ResponseEntity.badRequest()
-            .body(new ErrorResponse("INVALID_JSON", "Request body is not readable", List.of(), request.getHeader("X-Request-Id")));
+            .body(new ErrorResponse("INVALID_JSON", "Request body is not readable", List.of(), requestId(request)));
     }
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body(new ErrorResponse("INTERNAL_ERROR", "An unexpected error occurred", List.of(), request.getHeader("X-Request-Id")));
+            .body(new ErrorResponse("INTERNAL_ERROR", "An unexpected error occurred", List.of(), requestId(request)));
+    }
+
+    private String requestId(HttpServletRequest request) {
+        var requestId = request.getHeader("X-Request-Id");
+        return requestId == null || requestId.isBlank() ? UUID.randomUUID().toString() : requestId;
     }
 
     public static class ApiException extends RuntimeException {

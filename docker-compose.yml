@@ -24,8 +24,11 @@ services:
       SPRING_FLYWAY_ENABLED: "true"
       SPRING_FLYWAY_LOCATIONS: filesystem:/app/infra/db/migrations
       CMS_CORS_ALLOWED_ORIGINS: http://localhost:5173
+      CMS_FILE_STORAGE_PATH: /app/storage
     ports:
       - "8080:8080"
+    volumes:
+      - cms_file_data:/app/storage
     depends_on:
       db:
         condition: service_healthy
@@ -41,3 +44,4 @@ services:
 
 volumes:
   cms_db_data:
+  cms_file_data:

@@ -1,22 +1,22 @@
 import { useState } from "react";
-import { marked } from "marked";
 import { Link, useParams } from "react-router-dom";
 import { EmptyState, ErrorState, LoadingPanel } from "../../components/StatePanel";
 import { PriorityBadge, StatusBadge } from "../../components/StatusBadge";
 import { formatDate, useApi } from "../../services/apiClient";
 import { AcknowledgementPanel } from "./AcknowledgementPanel";
 import { getAttachmentDownload, getContent } from "./portalApi";
+import { renderSafeMarkdown } from "../../utils/safeMarkdown";
 
 export function ContentDetail() {
   const { contentId = "" } = useParams();
   const [refresh, setRefresh] = useState(0);
   const { data, error, loading } = useApi(() => getContent(contentId), [contentId, refresh]);
 
-  if (loading) return <LoadingPanel label="Loading content" />;
+  if (loading) return <LoadingPanel label="문서를 불러오는 중" />;
   if (error) return <ErrorState error={error} />;
-  if (!data) return <EmptyState title="Content is unavailable" />;
+  if (!data) return <EmptyState title="문서를 사용할 수 없습니다" />;
 
-  const html = marked.parse(data.body ?? "") as string;
+  const html = renderSafeMarkdown(data.body);
 
   async function downloadAttachment(attachmentId: string) {
     const download = await getAttachmentDownload(data.id, attachmentId);
@@ -27,14 +27,14 @@ export function ContentDetail() {
     <article className="content-detail">
       <header className="detail-header">
         <div>
-          <Link to="/search">Search results</Link>
+          <Link to="/search">검색 결과</Link>
           <h1>{data.title}</h1>
           <p>{data.summary}</p>
           <div className="meta-line">
             <StatusBadge status={data.status} />
             <PriorityBadge priority={data.priority} />
             <span>{data.category.name}</span>
-            <span>Updated {formatDate(data.updatedAt)}</span>
+            <span>수정 {formatDate(data.updatedAt)}</span>
           </div>
         </div>
       </header>
@@ -44,9 +44,9 @@ export function ContentDetail() {
       <section className="markdown-body" dangerouslySetInnerHTML={{ __html: html }} />
 
       <section>
-        <h2>Attachments</h2>
+        <h2>첨부파일</h2>
         {data.attachments.length === 0 ? (
-          <EmptyState title="No attachments" />
+          <EmptyState title="첨부파일이 없습니다" />
         ) : (
           <div className="table-list">
             {data.attachments.map((attachment) => (

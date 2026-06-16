@@ -7,9 +7,9 @@ import { getPortalHome } from "./portalApi";
 export function PortalHome() {
   const { data, error, loading } = useApi(getPortalHome, []);
 
-  if (loading) return <LoadingPanel label="Loading portal home" />;
+  if (loading) return <LoadingPanel label="포털 홈을 불러오는 중" />;
   if (error) return <ErrorState error={error} />;
-  if (!data) return <EmptyState title="Portal content is unavailable" />;
+  if (!data) return <EmptyState title="포털 콘텐츠를 사용할 수 없습니다" />;
 
   return (
     <div className="page-grid portal-home">
@@ -22,7 +22,7 @@ export function PortalHome() {
         </div>
         <div className="notice-strip">
           {data.requiredNotices.length === 0 ? (
-            <EmptyState title="No required notices are pending" />
+            <EmptyState title="확인이 필요한 공지가 없습니다" />
           ) : (
             data.requiredNotices.map((item) => (
               <article className="content-row content-row-urgent" key={item.id}>
@@ -41,7 +41,7 @@ export function PortalHome() {
       </section>
 
       <section>
-        <h2>Pinned Content</h2>
+        <h2>고정 콘텐츠</h2>
         <div className="list-stack">
           {data.pinnedContent.map((item) => (
             <article className="content-row" key={item.id}>
@@ -56,7 +56,7 @@ export function PortalHome() {
       </section>
 
       <section>
-        <h2>Categories</h2>
+        <h2>폴더</h2>
         <div className="category-list">
           {data.categories.map((category) => (
             <Link key={category.id} to={`/search?categoryId=${category.id}`}>
@@ -67,7 +67,7 @@ export function PortalHome() {
       </section>
 
       <section className="section-full">
-        <h2>Recently Updated</h2>
+        <h2>최근 업데이트</h2>
         <div className="table-list">
           {data.recentContent.map((item) => (
             <Link className="table-row" to={`/content/${item.id}`} key={item.id}>

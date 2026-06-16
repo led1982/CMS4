@@ -1,11 +1,11 @@
-FROM gradle:8.10.2-jdk21 AS build
+FROM gradle:8.10.2-jdk17 AS build
 WORKDIR /workspace
 COPY settings.gradle ./
 COPY backend/build.gradle backend/build.gradle
 COPY backend/src backend/src
 RUN gradle :backend:bootJar --no-daemon
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /workspace/backend/build/libs/*.jar /app/app.jar
 COPY infra/db/migrations /app/infra/db/migrations

@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "";
 const DEFAULT_PERSONA = import.meta.env.VITE_DEFAULT_PERSONA ?? "employee";
 
-export type RoleCode = "EMPLOYEE" | "AUTHOR" | "REVIEWER" | "EDITOR" | "ADMINISTRATOR";
+export type RoleCode = "EMPLOYEE" | "AUTHOR" | "REVIEWER" | "EDITOR" | "ADMINISTRATOR" | "OPERATOR" | "PM";
 export type ContentType = "KNOWLEDGE_ARTICLE" | "DOCUMENT_RECORD" | "NOTICE";
-export type ContentStatus = "DRAFT" | "IN_REVIEW" | "REJECTED" | "SCHEDULED" | "PUBLISHED" | "EXPIRED" | "ARCHIVED" | "DELETED";
+export type ContentStatus = "DRAFT" | "IN_REVIEW" | "REJECTED" | "SCHEDULED" | "PUBLISHED" | "UNPUBLISHED" | "EXPIRED" | "ARCHIVED" | "DELETED";
 export type Priority = "NORMAL" | "PINNED" | "URGENT";
 export type AcknowledgementStatus = "NOT_REQUIRED" | "PENDING" | "COMPLETED";
 
@@ -217,6 +217,155 @@ export interface AcknowledgementReport {
   items: Array<{ user: UserRef; department?: string; status: "PENDING" | "COMPLETED"; acknowledgedAt?: string }>;
 }
 
+export interface ApiEnvelope<T> {
+  success: boolean;
+  data: T;
+  requestId: string;
+}
+
+export interface ContractPageMeta {
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
+export interface PageEnvelope<T> {
+  success: boolean;
+  data: T[];
+  page: ContractPageMeta;
+  requestId: string;
+}
+
+export interface HealthDetail {
+  overallStatus: "UP" | "DEGRADED" | "DOWN";
+  components: Array<{ name: string; status: "UP" | "DEGRADED" | "DOWN" | "UNKNOWN"; checkedAt?: string; message?: string }>;
+}
+
+export interface BackupJob {
+  id: string;
+  jobType: string;
+  status: string;
+  targetScope: string;
+  verificationResult?: string;
+  startedAt?: string;
+  finishedAt?: string;
+  failureMessage?: string;
+}
+
+export interface MigrationJob {
+  id: string;
+  sourceName: string;
+  sourceFormat: string;
+  targetEntity: string;
+  status: string;
+  totalCount: number;
+  successCount: number;
+  failureCount: number;
+  duplicateCount: number;
+  errorSummary?: string;
+}
+
+export interface SoftwareAsset {
+  id: string;
+  name: string;
+  version: string;
+  license: string;
+  usageScope: string;
+  supportType: string;
+  reviewStatus: string;
+  vulnerabilitySeverity: string;
+  remediationPlan?: string;
+  lastCheckedAt?: string;
+}
+
+export interface DeploymentRecord {
+  id: string;
+  sourceCommit: string;
+  buildNumber: string;
+  artifactVersion: string;
+  targetEnvironment: string;
+  approvedBy?: string;
+  rollbackAvailable: boolean;
+  status: string;
+  deployedAt?: string;
+  rollbackReference?: string;
+}
+
+export interface ProjectSchedule {
+  id: string;
+  phase: string;
+  taskName: string;
+  startDate: string;
+  endDate: string;
+  ownerId: string;
+  progressRate: number;
+  status: string;
+  delayReason?: string;
+  mitigationPlan?: string;
+}
+
+export interface ScopeRequirement {
+  id: string;
+  requirementId: string;
+  source: string;
+  name: string;
+  scopeType: string;
+  ownerId: string;
+  status: string;
+  changeReason?: string;
+}
+
+export interface ProjectMember {
+  id: string;
+  name: string;
+  organization: string;
+  role: string;
+  allocationStart: string;
+  allocationEnd: string;
+  allocationRate: number;
+  responsibility: string;
+  approvalStatus: string;
+}
+
+export interface RiskIssue {
+  id: string;
+  title: string;
+  type: string;
+  cause: string;
+  impact: string;
+  ownerId: string;
+  dueDate: string;
+  severity: string;
+  status: string;
+  actionResult?: string;
+  reopenReason?: string;
+}
+
+export interface Deliverable {
+  id: string;
+  name: string;
+  type: string;
+  dueDate: string;
+  ownerId: string;
+  approverId: string;
+  status: string;
+  latestVersion?: string;
+}
+
+export interface ChangeRequest {
+  id: string;
+  targetType: string;
+  targetId: string;
+  reason: string;
+  expectedEffect: string;
+  status: string;
+  requestedBy?: string;
+  requestedAt: string;
+  impactAnalysis?: string;
+  decisionReason?: string;
+}
+
 export function getPersona() {
   return localStorage.getItem("cms.persona") ?? DEFAULT_PERSONA;
 }
@@ -251,6 +400,15 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   }
 
   return response.json() as Promise<T>;
+}
+
+export async function contractData<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const envelope = await apiRequest<ApiEnvelope<T>>(path, options);
+  return envelope.data;
+}
+
+export async function contractPage<T>(path: string, options: RequestInit = {}): Promise<PageEnvelope<T>> {
+  return apiRequest<PageEnvelope<T>>(path, options);
 }
 
 export function useApi<T>(loader: () => Promise<T>, deps: unknown[]) {
