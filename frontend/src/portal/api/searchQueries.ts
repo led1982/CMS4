@@ -1,0 +1,1 @@
+export { searchPortal } from "./portalQueries";
